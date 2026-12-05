@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>LinkedOut Settings</title>
+	<link rel="icon" href="icons/block.svg">
+	<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+	<main>
+		<header>
+			<img src="icons/block.svg" alt="" width="32" height="32">
+			<h1>LinkedOut</h1>
+		</header>
+
+		<section>
+			<h2>Listing appearance</h2>
+			<label class="choice">
+				<input type="radio" name="display" value="dim">
+				<span>
+					<strong>Dim and move to bottom</strong>
+				</span>
+			</label>
+			<label class="choice">
+				<input type="radio" name="display" value="hide">
+				<span>
+					<strong>Hide completely</strong>
+				</span>
+			</label>
+			<label class="choice divided">
+				<input type="checkbox" id="banner">
+				<span>
+					<strong>Show summary banner</strong>
+				</span>
+			</label>
+		</section>
+
+		<section>
+			<div class="heading">
+				<h2>Blocked organizations <span id="count"></span></h2>
+				<input type="search" id="filter" placeholder="Filter" aria-label="Filter blocked organizations">
+			</div>
+			<p id="empty" class="muted" hidden>No organizations blocked yet.</p>
+			<ul id="companies"></ul>
+			<button type="button" id="more" hidden></button>
+		</section>
+
+		<section>
+			<h2>Import & export</h2>
+			<p class="muted">Share block lists as JSON files. Imports are merged with your current list.</p>
+			<div class="actions">
+				<button type="button" id="import">Import</button>
+				<button type="button" id="export">Export</button>
+				<input type="file" id="file" accept=".json,application/json" hidden>
+				<span id="status" role="status"></span>
+			</div>
+		</section>
+	</main>
+	<script src="common.js"></script>
+	<script src="settings.js"></script>
+</body>
+</html>

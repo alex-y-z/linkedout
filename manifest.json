@@ -1,0 +1,49 @@
+{
+	"author": "Alex Turner",
+	"name": "LinkedOut",
+	"description": "Block job listings from specific companies on LinkedIn.",
+	"version": "1.0",
+	"manifest_version": 3,
+
+	"permissions": ["storage"],
+	"host_permissions": ["https://www.linkedin.com/jobs-guest/*"],
+
+	"browser_specific_settings": {
+		"gecko": {
+			"id": "{31f86b0b-ee76-4ed0-9104-49b46750e4e3}",
+			"strict_min_version": "128.0",
+			"data_collection_permissions": {
+				"required": ["none"]
+			}
+		}
+	},
+
+	"icons": {
+		"48": "icons/block.svg",
+		"96": "icons/block.svg"
+	},
+
+	"action": {
+		"default_icon": "icons/block.svg",
+		"default_title": "LinkedOut settings"
+	},
+
+	"background": {
+		"scripts": ["common.js", "background.js"]
+	},
+
+	"options_ui": {
+		"page": "settings.html",
+		"open_in_tab": true
+	},
+
+	"content_scripts": [
+		{
+			"js": ["common.js", "block.js"],
+			"css": ["style.css"],
+			"run_at": "document_end",
+			"all_frames": true,
+			"matches": ["https://www.linkedin.com/*"]
+		}
+	]
+}
