@@ -26,7 +26,7 @@
     },
 
 	"action": {
-		"default_icon": "icons/block.svg",
+		"default_icon": "icon.svg",
 		"default_title": "LinkedOut settings"
 	},
 
